@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meslek Etiği Final Çalışması</title>
+<meta name="description" content="Meslek etiği final tekrarı: 50 çoktan seçmeli soru, açıklamalı cevaplar.">
+<style>
+:root{
+  --bg:#f6f7f9;--card:#fff;--text:#1c2430;--muted:#5d6878;--line:#dfe3e9;
+  --accent:#0f6f7c;--accent-text:#fff;--accent-soft:#e2f3f5;
+  --ok:#1f8a4c;--ok-soft:#e3f5ea;--bad:#c62828;--bad-soft:#fdecec;
+  --btn:#eef1f5;--btn-hover:#e3e8ef;--shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12161c;--card:#1b2129;--text:#e7ebf0;--muted:#9aa5b4;--line:#2e3742;
+    --accent:#5cc3d0;--accent-text:#0c1420;--accent-soft:#16343a;
+    --ok:#4cc27e;--ok-soft:#173226;--bad:#ef6461;--bad-soft:#3a2224;
+    --btn:#252d37;--btn-hover:#2e3844;--shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12161c;--card:#1b2129;--text:#e7ebf0;--muted:#9aa5b4;--line:#2e3742;
+  --accent:#5cc3d0;--accent-text:#0c1420;--accent-soft:#16343a;
+  --ok:#4cc27e;--ok-soft:#173226;--bad:#ef6461;--bad-soft:#3a2224;
+  --btn:#252d37;--btn-hover:#2e3844;--shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--accent);display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px}
+h1{font-size:1.15rem;margin:0;line-height:1.2}
+.sub{color:var(--muted);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px}
+.btn{background:var(--btn);color:var(--text);padding:12px 18px;font-weight:600}
+.btn:hover{background:var(--btn-hover)}
+.btn.primary{background:var(--accent);color:var(--accent-text)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible,.chip:focus-visible,.set:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.actions .btn{flex:1 1 140px}
+/* start */
+.lbl{font-weight:700;margin-top:4px}
+.sets{display:grid;gap:8px;margin:10px 0 14px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);text-align:left;width:100%}
+.set:hover{border-color:var(--muted)}
+.set.sel{border-color:var(--accent);background:var(--accent-soft)}
+.set b{display:block;font-size:.95rem}
+.set span{color:var(--muted);font-size:.8rem}
+.count{font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+.check{display:flex;align-items:center;gap:10px;margin:6px 0 4px;color:var(--text)}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.note{color:var(--muted);font-size:.8rem;margin-top:16px}
+/* quiz */
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:.9rem;color:var(--muted)}
+.topbar .btn{padding:8px 12px;font-size:.85rem}
+.progress{flex:1;height:6px;background:var(--line);border-radius:4px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.score{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:6px}
+.qnum{color:var(--muted);font-size:.8rem;margin-left:8px}
+.q{font-size:1.15rem;font-weight:600;margin:12px 0 16px;line-height:1.45}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--line);padding:12px 14px;border-radius:12px;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt:disabled{cursor:default}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;background:var(--btn);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.7}
+.reveal{margin-top:14px;padding:14px;border-radius:12px;border:1px dashed var(--line)}
+.reveal .ans{font-weight:700}
+.reveal .ex{color:var(--muted);margin-top:6px}
+/* end */
+.big{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--btn);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted)}
+@media (max-width:480px){.q{font-size:1.05rem}.card{padding:16px}}
+
+/* fit-to-screen layout */
+body.quizmode header{display:none}
+body.quizmode .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:10px 12px 12px}
+body.quizmode #quiz{flex:1;min-height:0;display:flex;flex-direction:column}
+#quiz .topbar{margin-bottom:8px;flex:none}
+#quiz .card{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;padding:14px 16px}
+#quiz .body{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0 -4px;padding:0 4px}
+#quiz .actions{margin-top:10px;flex:none}
+#quiz .actions .btn{padding:11px 14px}
+.q{font-size:1.05rem;margin:6px 0 10px}
+.opts{gap:6px}
+.opt{padding:8px 12px;gap:10px;line-height:1.35}
+.opt .k{width:24px;height:24px}
+.reveal{margin-top:8px;padding:10px 12px;font-size:.92rem;line-height:1.4}
+.reveal .ex{margin-top:4px}
+.reveal .rh{font-weight:700;margin-bottom:4px}.reveal .rh.ok{color:var(--ok)}.reveal .rh.bad{color:var(--bad)}
+@media (max-width:480px){.q{font-size:1rem}.opt{font-size:.93rem;padding:7px 10px}#quiz .card{padding:12px 12px}}
+@media (max-height:640px){.q{margin:4px 0 8px}.opt{padding:6px 10px}.opts{gap:5px}}
+.q,.reveal .ex{white-space:pre-line}.q:focus{outline:none}
+.btn:disabled{opacity:.45;cursor:default}
+.fig{display:block;width:100%;max-width:420px;height:auto;margin:0 0 12px;border-radius:10px;background:#fff}
+.opt span:last-child{min-width:0;overflow-wrap:anywhere}
+#quiz .actions .btn{flex:1 1 0}
+#start .actions{position:sticky;bottom:0;background:var(--card);padding:10px 0;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></div>
+    <div><h1>Meslek Etiği Final Çalışması</h1><div class="sub">50 soru · açıklamalı cevaplar</div></div>
+  </header>
+
+  <section id="start" class="card">
+    <div class="lbl">Konu seç</div>
+    <div class="sets" id="sets"></div>
+    <label class="check"><input type="checkbox" id="shuffle"> Soruları karışık sırayla sor</label>
+    <div class="actions"><button class="btn primary hidden" id="resumeBtn"></button><button class="btn primary" id="startBtn"></button></div>
+    <div class="note">Yanlış cevapta doğru cevap ve açıklaması hemen görünür. İlerlemen bu cihazda, bu tarayıcıda saklanır.</div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="btn" id="menuBtn" title="Klavye: A–E veya 1–5 seçenek, Enter sonraki">Menü</button>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="score" id="pos"></div>
+    </div>
+    <div class="card">
+      <div class="body" id="qbody">
+        <div><span class="tag" id="tag"></span><span class="qnum" id="qnum"></span></div>
+        <div class="q" id="qtext" tabindex="-1"></div>
+        <div id="figure"></div>
+        <div class="opts" id="answers"></div>
+        <div id="reveal" class="reveal hidden" aria-live="polite"></div>
+      </div>
+      <div class="actions" id="actions"></div>
+    </div>
+  </section>
+
+  <section id="end" class="card hidden">
+    <div class="sub">Sonuç</div>
+    <div class="big" id="pct"></div>
+    <div class="stats">
+      <div class="stat"><b id="sOk"></b><span>Doğru</span></div>
+      <div class="stat"><b id="sBad"></b><span>Yanlış</span></div>
+      <div class="stat"><b id="sTot"></b><span>Toplam</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="retryWrong">Yanlışları Tekrar Çalış</button>
+      <button class="btn" id="restart">Menüye Dön</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const SRC = {"sections":["Test 1 – Temel Etik Kavramlar ve Biyoetik Yaklaşımlar","Test 2 – Dört Temel Etik İlke","Test 3 – Meslek Etiği ve İletişim","Test 4 – Sağlık ve Hasta Hakları","Test 5 – Organ Nakli ve Etik","Test 6 – Yaşama Saygı, Abortus ve Ötanazi","Test 7 – Bulaşıcı Hastalıklar ve Etik Sorunlar"],"questions":[{"n":1,"sec":1,"q":"Aşağıdakilerden hangisi etik ile ahlak arasındaki temel farkı doğru açıklar?","options":[["A","Etik toplumsal davranış kuralları, ahlak ise hukuk kurallarıdır."],["B","Etik yalnızca sağlık çalışanlarını ilgilendirir."],["C","Ahlak davranış kurallarını, etik ise bunların felsefi sorgulanmasını ifade eder."],["D","Etik ve ahlak tamamen aynı kavramlardır."],["E","Ahlak evrensel, etik ise yalnızca kültüre özgüdür."]],"answer":"C","expl":"Ahlak belirli bir toplumdaki davranış kuralları ve değer yargılarıdır. Etik ise bu kuralların neden doğru veya yanlış olduğunu araştırır. Ahlak pratik, etik teorik yönü temsil eder."},{"n":2,"sec":1,"q":"Bir insanın başkalarına sağladığı yarardan bağımsız olarak değerli kabul edilmesi hangi kavramla açıklanır?","options":[["A","Araçsal değer"],["B","Kendinde değer"],["C","Ekonomik değer"],["D","Toplumsal fayda"],["E","Liyakat"]],"answer":"B","expl":"Kendinde değer, insanın başka bir amaca hizmet etmesine bağlı olmadan değerli olmasıdır. İnsan yalnızca yarar sağladığı için değil, insan olduğu için değerlidir."},{"n":3,"sec":1,"q":"Biyoetiğin en temel tanımı aşağıdakilerden hangisidir?","options":[["A","Hukukla ekonominin kesişimi"],["B","Yalnızca hekimlerin uyması gereken kurallar"],["C","Hastanelerdeki yönetsel kararlar"],["D","Etik ile canlılık bilimlerinin kesişimi"],["E","Geleneksel toplumsal kurallar"]],"answer":"D","expl":"Biyoetik; etik ile biyoloji ve yaşam bilimlerinin kesişimindeki değer sorunlarını inceleyen düşünme, sorgulama ve akademik çalışma alanıdır."},{"n":4,"sec":1,"q":"Etik kararını 'Bana böyle yapmam söylendi, dolayısıyla uyguladım' diyerek açıklayan kişi hangi yaklaşımı kullanmaktadır?","options":[["A","İtaat"],["B","Erdem etiği"],["C","Yararcılık"],["D","Etik çözümleme"],["E","Anlatısal etik"]],"answer":"A","expl":"İtaat, slayttaki akılcı olmayan karar verme yaklaşımlarındandır. Kişi sistematik etik değerlendirme yerine otoritenin yönergesine dayanır."},{"n":5,"sec":1,"q":"Kant'ın ödev etiği açısından aşağıdaki davranışlardan hangisi ahlaki açıdan en uygun örnektir?","options":[["A","Bir çalışan ödül almak için dürüst davranır."],["B","Doktor itibarını artırmak için hastasına yardım eder."],["C","Bir kişi ceza almamak için doğruyu söyler."],["D","Bir sağlık çalışanı terfi etmek için kurallara uyar."],["E","Bir kişi dürüstlüğün görev olduğuna inandığı için doğruyu söyler."]],"answer":"E","expl":"Kant'a göre davranışın ahlaki değeri, yalnızca sonucuna değil ödev bilinciyle gerçekleştirilmesine bağlıdır. Çıkar amacı yerine görev bilinci önemlidir."},{"n":6,"sec":1,"q":"'En çok sayıda kişiye en büyük yararı sağlamak' hangi etik kuramın temel düşüncesidir?","options":[["A","Erdem etiği"],["B","Yararcı etik"],["C","Özen etiği"],["D","Ödev etiği"],["E","Anlatısal etik"]],"answer":"B","expl":"Yararcılık, sonuçsalcı etik kuramdır. Bentham ve Mill ile ilişkilidir. Davranışın ahlaki doğruluğunda toplam yarar ve sonuçlar önem taşır."},{"n":7,"sec":1,"q":"Aristoteles'in erdem anlayışında aşağıdakilerden hangisi doğrudur?","options":[["A","Erdem yalnızca doğuştan kazanılır."],["B","Erdemin tek ölçütü maddi kazançtır."],["C","Erdemli davranışta orta yol önemlidir."],["D","Karakterin etik değerlendirmede önemi yoktur."],["E","Bütün davranışlar yalnızca sonuçlarına göre değerlendirilir."]],"answer":"C","expl":"Aristoteles'e göre karakter erdemleri alışkanlıklarla gelişir. Cesaret, korkaklık ile gözü karalık; cömertlik, cimrilik ile savurganlık arasında orta yoldur."},{"n":8,"sec":1,"q":"Platon'un dört temel erdemi aşağıdakilerden hangisidir?","options":[["A","Bilgelik, adalet, ölçülülük, cesaret"],["B","Özerklik, adalet, yarar sağlama, zarar vermeme"],["C","Dürüstlük, yasallık, yeterlik, bağlılık"],["D","Empati, sempati, sezgi, alışkanlık"],["E","Ödev, niyet, sonuç, fayda"]],"answer":"A","expl":"Platon'un dört temel erdemi bilgelik, adalet, ölçülülük ve cesarettir. Seçenek B'deki kavramlar ise biyomedikal etiğin dört temel ilkesidir."},{"n":9,"sec":1,"q":"Hastanın korkularının, kaygılarının ve duygusal ihtiyaçlarının dikkate alınması hangi etik yaklaşımın temel özelliğidir?","options":[["A","Ödev etiği"],["B","Yararcılık"],["C","Mutlak eşitlik"],["D","Özen etiği"],["E","Liyakatçi adalet"]],"answer":"D","expl":"Özen etiği, hastaya yalnızca tedavi edilecek bir beden olarak değil, duyguları ve ihtiyaçları bulunan bir insan olarak yaklaşmayı vurgular."},{"n":10,"sec":1,"q":"Bir etik ikilemin çözümünde aşağıdakilerden hangisi en uygun yaklaşımdır?","options":[["A","Yalnızca sağlık çalışanının kişisel görüşünü esas almak"],["B","En fazla ekonomik kazancı sağlayan seçeneği uygulamak"],["C","Her durumda otoritenin kararına uymak"],["D","Bütün etik ilkelerin her zaman aynı sonucu vereceğini varsaymak"],["E","Çatışan değerleri belirleyerek en az değer kaybına yol açacak kararı araştırmak"]],"answer":"E","expl":"Etik ikilemde birden fazla değer çatışır. Amaç, farklı değerleri değerlendirerek en az değer kaybıyla en fazla değeri korumaktır."},{"n":11,"sec":2,"q":"Beauchamp ve Childress'ın 1979 yılında ilk baskısı yayımlanan çalışmasında öne çıkan dört etik ilke hangileridir?","options":[["A","Dürüstlük, sadakat, şefkat, cesaret"],["B","Özerklik, yarar sağlama, zarar vermeme, adalet"],["C","Ödev, niyet, sonuç, erdem"],["D","Gizlilik, iletişim, disiplin, yasallık"],["E","Özgürlük, eşitlik, liyakat, ceza"]],"answer":"B","expl":"Biyomedikal etiğin dört temel ilkesi özerklik, yarar sağlama, zarar vermeme ve adalettir. Bu ilkeler arasında önceden belirlenmiş değişmez bir öncelik sırası bulunmaz."},{"n":12,"sec":2,"q":"Primum non nocere ifadesi hangi etik ilkeyi açıklar?","options":[["A","Adalet"],["B","Özerklik"],["C","Zarar vermeme"],["D","Mesleğe bağlılık"],["E","Dağıtıcı adalet"]],"answer":"C","expl":"Primum non nocere, öncelikle zarar verme anlamındadır. Hipokrat geleneğiyle ilişkilendirilir."},{"n":13,"sec":2,"q":"Bir hekimin hastayı tedavi etmek amacıyla yararlı bir girişim gerçekleştirmesi en çok hangi etik ilkeyle ilgilidir?","options":[["A","Yarar sağlama"],["B","Sır saklama"],["C","Dağıtıcı adalet"],["D","Meslek onuru"],["E","Mahremiyet"]],"answer":"A","expl":"Yarar sağlama ilkesi, hastanın iyiliği için aktif biçimde harekete geçmeyi gerektirir. Zarar vermeme ise gereksiz zarardan kaçınmayı vurgular."},{"n":14,"sec":2,"q":"Hastanın tedaviyi reddetmesine rağmen sağlık çalışanının 'Ben senin için en iyisini bilirim' diyerek karar vermesi hangi yaklaşımın örneğidir?","options":[["A","Yararcılık"],["B","Kolektif liderlik"],["C","Egalitarian adalet"],["D","Paternalizm"],["E","Anlatısal etik"]],"answer":"D","expl":"Paternalizm, sağlık çalışanının hastanın yararını düşündüğü gerekçesiyle onun yerine karar vermesidir. Bu durumda hastanın özerkliğiyle çatışma oluşabilir."},{"n":15,"sec":2,"q":"Aşağıdakilerden hangisi geçerli aydınlatılmış onamın koşulları arasında yer almaz?","options":[["A","Bilgilendirme"],["B","Gönüllülük"],["C","Karar verme yeterliliği"],["D","Bilgiyi anlama"],["E","Baskı altında karar verme"]],"answer":"E","expl":"Aydınlatılmış onamda kararın özgür iradeyle verilmesi gerekir. Baskı altında alınan onam geçerli kabul edilemez."},{"n":16,"sec":2,"q":"Hastanın özel sağlık bilgilerinin izinsiz biçimde üçüncü kişilerle paylaşılması öncelikle hangi yükümlülüğü ihlal eder?","options":[["A","Mesleki kıdem"],["B","Sır saklama"],["C","Liyakat"],["D","Dağıtıcı adalet"],["E","Yararcılık"]],"answer":"B","expl":"Sır saklama, hastaya ait gizli bilgilerin yetkisiz kişilerle paylaşılmamasıdır. Bilgi mahremiyetini korumanın önemli bir parçasıdır."},{"n":17,"sec":2,"q":"Aristoteles'e göre denkleştirici adaletin temelinde hangi anlayış vardır?","options":[["A","Toplumsal katkı"],["B","En fazla toplam yarar"],["C","Mutlak eşitlik"],["D","Tıbbi başarı olasılığı"],["E","Orantılı eşitlik"]],"answer":"C","expl":"Denkleştirici adalet, eşitliği esas alır. Dağıtıcı adalet ise ölçütlere göre orantılı eşitlikle ilgilidir."},{"n":18,"sec":2,"q":"Dağıtıcı adaletin üç temel yaklaşımı hangi seçenekte doğru verilmiştir?","options":[["A","Egalitarian – Utilitarian – Meritarian"],["B","Kantçı – Aristotelesçi – Feminist"],["C","Özerklik – Adalet – Mahremiyet"],["D","Dürüstlük – Güvenilirlik – Yasallık"],["E","Mutlakçı – Görececi – Sezgisel"]],"answer":"A","expl":"Sunumda dağıtıcı adalet; eşitlikçi, yararcı ve liyakatçi yaklaşımlarla açıklanır."},{"n":19,"sec":3,"q":"Aşağıdakilerden hangisi meslek sayılma koşulları arasında yer alır?","options":[["A","Yalnızca gelir elde etmek"],["B","Yalnızca bireysel yeteneğe dayanmak"],["C","Hiçbir kurala bağlı olmamak"],["D","Mesleki eğitim, topluma hizmet ve meslek örgütü"],["E","İş bölümü yapmadan çalışmak"]],"answer":"D","expl":"Meslek için akademik eğitim, topluma hizmet, gerekli mesleki olanaklar ve organize bir meslek örgütü gibi koşullar sayılmıştır."},{"n":20,"sec":3,"q":"Meslek çalışanının yaptığı işe ve mesleğine karşı sorumluluk ve saygı duyması hangi kavramdır?","options":[["A","Meslek onuru"],["B","Özerklik"],["C","Araçsal değer"],["D","Ötanazi"],["E","Negatif hak"]],"answer":"A","expl":"Meslek onuru, mesleğe karşı duyulan saygı ve sorumluluk bilincidir. Sorumluluk duygusunun zayıflaması mesleki yozlaşmaya neden olabilir."},{"n":21,"sec":3,"q":"Bir laboratuvar çalışanının yaptığı hatayı gizlemeyip sorumlusuna bildirmesi hangi meslek etiği koduyla doğrudan ilgilidir?","options":[["A","Mesleki ayrıcalık"],["B","Dağıtıcı adalet"],["C","Yararcılık"],["D","Paternalizm"],["E","Doğruluk ve dürüstlük"]],"answer":"E","expl":"Meslek etiğinde doğruluk ve dürüstlük, sorunları ve aksaklıkları gizlemek yerine açıkça bildirmeyi gerektirir."},{"n":22,"sec":3,"q":"Bir sağlık çalışanının eğitimini ve yetkinliğini aşan bir işlemi bağımsız olarak gerçekleştirmesi en çok hangi meslek etiği ilkesini ihlal eder?","options":[["A","Güvenilirlik"],["B","Yeterlik ve yetkinlik"],["C","Mesleğe bağlılık"],["D","Meslek onuru"],["E","Pozitif hak"]],"answer":"B","expl":"Yeterlik ve yetkinlik, mesleki uygulama için gerekli bilgi, beceri ve ehliyete sahip olmayı gerektirir."},{"n":23,"sec":3,"q":"Sağlık ekibinde görev ve sorumlulukların açıkça belirlenmesi hangi unsurun göstergesidir?","options":[["A","Paternalizm"],["B","Mutlak eşitlik"],["C","Ekip içi rol netliği"],["D","Ötanazi"],["E","Araçsal değer"]],"answer":"C","expl":"Ekip üyelerinin sorumluluklarını bilmesi, yanlış anlamaları azaltır ve ekip içi iş birliğini kolaylaştırır."},{"n":24,"sec":3,"q":"Slaytta aşağıdaki davranışlardan hangisi iletişimin etkinliğini artıran davranışlar arasında yer alır?","options":[["A","Empati"],["B","Reddetme"],["C","Küçümseme"],["D","Savunmaya geçme"],["E","Güvensizlik"]],"answer":"A","expl":"Empati, kişinin karşısındakinin duygularını ve bakış açısını anlamasıdır. Slaytta iletişimin etkinliğini artıran davranış olarak verilmiştir."},{"n":25,"sec":4,"q":"Pozitif hak ile negatif hak arasındaki fark hangi seçenekte doğru verilmiştir?","options":[["A","Negatif haklar hizmet sağlama yükümlülüğüdür."],["B","Pozitif haklar yalnızca düşünce özgürlüğüyle ilgilidir."],["C","Her ikisi de yalnızca mesleki haklardır."],["D","Pozitif haklar hizmet sağlama, negatif haklar müdahale etmeme yükümlülüğü getirir."],["E","Negatif hakların insan haklarıyla ilişkisi yoktur."]],"answer":"D","expl":"Eğitim ve sağlık hakkı pozitif haklara; yaşama hakkı, ifade ve din özgürlüğü negatif haklara örnek olarak verilmiştir."},{"n":26,"sec":4,"q":"İnsan Hakları Evrensel Bildirgesi hangi tarihte kabul edilmiştir?","options":[["A","29 Mayıs 1979"],["B","10 Aralık 1948"],["C","1 Ocak 1981"],["D","10 Aralık 1998"],["E","5 Ekim 2026"]],"answer":"B","expl":"İnsan Hakları Evrensel Bildirgesi, Birleşmiş Milletler Genel Kurulunda 10 Aralık 1948 tarihinde kabul edilmiştir."},{"n":27,"sec":4,"q":"Dünya Sağlık Örgütü'nün sağlık tanımı hangi seçenekte doğru verilmiştir?","options":[["A","Yalnızca herhangi bir hastalığın bulunmaması"],["B","Yalnızca fiziksel açıdan güçlü olmak"],["C","Hastalık veya sakatlığın bulunmamasının ötesinde fiziksel, ruhsal ve sosyal iyilik hâli"],["D","Sadece ekonomik açıdan yeterli olmak"],["E","Yalnızca tanı testlerinin normal çıkması"]],"answer":"C","expl":"DSÖ'nün tanımı sağlığı üç boyutta değerlendirir: fiziksel, ruhsal ve sosyal iyilik hâli."},{"n":28,"sec":4,"q":"Muayene ve laboratuvar testlerinin normal olmasına karşın kişinin kendisini hasta hissetmesi hangi iki sağlık değerlendirmesi arasındaki farklılığı gösterir?","options":[["A","Subjektif ve objektif sağlık"],["B","Pozitif ve negatif hak"],["C","Aktif ve pasif ötanazi"],["D","Ödev ve yararcılık"],["E","Dağıtıcı ve denkleştirici adalet"]],"answer":"A","expl":"Subjektif sağlık kişinin kendi algısıdır. Objektif sağlık ise tıbbi muayene ve test sonuçlarıyla değerlendirilir."},{"n":29,"sec":4,"q":"Aşağıdakilerden hangisi sağlık hakkının kapsamında yer almaz?","options":[["A","Temiz suya erişim"],["B","Koruyucu sağlık hizmetleri"],["C","Tıbbi bakıma erişim"],["D","Sağlık eğitimi"],["E","Yalnızca ekonomik gücü yüksek kişilere sağlık hizmeti sunulması"]],"answer":"E","expl":"Sağlık hakkı, hizmetlere hakkaniyetli biçimde erişimi de içerir. Kişileri ödeme gücüne göre haksız biçimde dışlamak bu anlayışla bağdaşmaz."},{"n":30,"sec":4,"q":"Aşağıdakilerden hangisi uluslararası hasta hakları belgelerinin tarihsel sıralamasıdır?","options":[["A","Bali – Lizbon – Amsterdam"],["B","Amsterdam – Bali – Lizbon"],["C","Lizbon – Bali – Amsterdam"],["D","Lizbon – Amsterdam – Bali"],["E","Amsterdam – Lizbon – Bali"]],"answer":"D","expl":"Lizbon 1981, Amsterdam 1994, Bali 1995 tarihlidir.\nEzber: L – A – B = 81 – 94 – 95."},{"n":31,"sec":4,"q":"Hasta Hakları Yönetmeliği'nin 13. maddesinde hangi konu düzenlenmiştir?","options":[["A","Organ bağışı"],["B","Ötanazi yasağı"],["C","Eğitim hakkı"],["D","Sağlık çalışanlarının kıyafetleri"],["E","Meslek örgütlerinin kurulması"]],"answer":"B","expl":"Sunuma göre 13. madde ötanazi yasağıyla ilgilidir. Hastanın tedaviyi reddetme hakkı ise ayrıca 25. maddede ele alınır."},{"n":32,"sec":5,"q":"Organ nakliyle ilgili 2238 sayılı Kanun hangi yılda kabul edilmiştir?","options":[["A","1948"],["B","1960"],["C","1979"],["D","1983"],["E","1998"]],"answer":"C","expl":"Slaytta 29 Mayıs 1979 tarihli 2238 sayılı Kanun belirtilmiştir. Bu tarih, Hasta Hakları Yönetmeliği'nin 1998 tarihiyle karıştırılmamalıdır."},{"n":33,"sec":5,"q":"Beyin ölümünün değerlendirilmesinde slaytta belirtilen temel üçlü hangisidir?","options":[["A","Derin koma – apne testi – beyin sapı arefleksisi"],["B","Ateş – öksürük – halsizlik"],["C","Doku uyumu – kan grubu – yaş"],["D","Hipertansiyon – diyabet – enfeksiyon"],["E","Bilgilendirme – gönüllülük – onam"]],"answer":"A","expl":"Derin koma, apne testi ve beyin sapı reflekslerinin yokluğu sunumda belirtilen temel değerlendirme unsurlarıdır."},{"n":34,"sec":5,"q":"Kadavradan organ alımında slaytta yakınların sıralaması hangi seçenekte doğru verilmiştir?","options":[["A","Kardeş – eş – çocuk – anne/baba"],["B","Anne/baba – kardeş – eş – çocuk"],["C","Çocuk – kardeş – eş – anne/baba"],["D","Eş – kardeş – anne/baba – çocuk"],["E","Eş – reşit çocuk – anne/baba – kardeş"]],"answer":"E","expl":"Sunumda yakınların sıralaması eş, reşit çocuklar, anne veya baba ve kardeşler şeklindedir."},{"n":35,"sec":5,"q":"Canlı organ vericisinin aydınlatılmış onamı için aşağıdakilerden hangisi doğrudur?","options":[["A","Ailenin isteği vericinin onamının yerine geçer."],["B","Verici, ameliyat başlamadan önce kararından vazgeçemez."],["C","Vericiye yalnızca alıcının elde edeceği yarar anlatılmalıdır."],["D","Verici yeterli bilgiye sahip olarak özgürce karar vermelidir."],["E","Vericinin maddi çıkar elde etmesi etik açıdan zorunludur."]],"answer":"D","expl":"Vericinin yeterliliği, bilgilendirilmesi, gönüllülüğü ve onamı önemlidir. Bağış baskı veya maddi çıkar karşılığında yapılmamalıdır."},{"n":36,"sec":5,"q":"Canlı organ naklinde temel etik çatışmalardan biri hangisidir?","options":[["A","Yalnızca ekonomik kazanç"],["B","Vericiye zarar verme riski ile alıcıya yarar sağlama"],["C","Hekimin mesleki kıyafeti ile hastane kuralları"],["D","Pozitif hak ile meslek örgütü"],["E","Subjektif sağlık ile iletişim"]],"answer":"B","expl":"Sağlıklı verici cerrahi riske girerken alıcı sağlık yararı elde edebilir. Bu nedenle zarar vermeme ve yarar sağlama ilkeleri birlikte değerlendirilir."},{"n":37,"sec":5,"q":"Organ ticaretinin etik açıdan eleştirilmesinin temel nedenlerinden biri hangisidir?","options":[["A","Organ bağışının tamamen ortadan kalkmış olması"],["B","Organların yalnızca kadavradan alınabilmesi"],["C","İnsan bedeninin ticari araca dönüşmesi ve adaletin zedelenmesi"],["D","Organ naklinin her durumda başarısız olması"],["E","Bütün vericilerin aynı kan grubunda bulunması"]],"answer":"C","expl":"Organ ticareti insan onurunu zedeleyebilir, yoksulların sömürülmesine neden olabilir ve adalet ilkesini ihlal eder."},{"n":38,"sec":5,"q":"Organ naklindeki T.S. ve M.S. vakasında aşağıdakilerden hangisi en doğru etik değerlendirmedir?","options":[["A","T.S.'nin karar verme yeterliliği ve gönüllülüğü bireysel olarak değerlendirilmelidir."],["B","T.S. vesayet altında olmadığı için otomatik olarak yeterlidir."],["C","Annesinin isteği tek başına geçerli onamdır."],["D","Engellilik her durumda organ bağışını etik dışı yapar."],["E","Alıcının yararı vericinin bütün haklarından üstündür."]],"answer":"A","expl":"Vakanın en önemli konusu vericinin karar verme yeterliliği ve özgür iradesidir. Annenin açıklaması tek başına yeterli değildir; engellilik de otomatik yetersizlik anlamına gelmez."},{"n":39,"sec":6,"q":"Aşağıdakilerden hangisi yaşama saygı ilkesinin kapsamını en doğru açıklar?","options":[["A","Yalnızca kalp atışlarının sürdürülmesi"],["B","Yalnızca hastanelerde tedavi sağlanması"],["C","Yalnızca ekonomik yaşamın korunması"],["D","Sadece hekimlerin görevleri"],["E","Beden bütünlüğüyle birlikte sosyal, kültürel ve ekonomik yaşam koşullarının gözetilmesi"]],"answer":"E","expl":"Yaşama saygı, yalnızca biyolojik canlılığın sürdürülmesi değildir. İnsan yaşamının sosyal ve diğer boyutlarını da kapsar."},{"n":40,"sec":6,"q":"Abortusla ilgili sunumda 1983 tarihli düzenleme çerçevesinde isteğe bağlı gebelik sonlandırılması için belirtilen süre hangisidir?","options":[["A","6 hafta"],["B","10 hafta"],["C","16 hafta"],["D","20 hafta"],["E","24 hafta"]],"answer":"B","expl":"Slaytta isteğe bağlı gebelik sonlandırılması için 10 hafta sınırı belirtilmiştir. Daha ileri haftalar farklı koşullarla değerlendirilmiştir."},{"n":41,"sec":6,"q":"Ötanazi hangi üç ölçüte göre sınıflandırılmıştır?","options":[["A","Yaş, cinsiyet, meslek"],["B","Hastalık, ücret, sigorta"],["C","Hekimin eylemi, hastanın istemi, eylemin niteliği"],["D","Aile, toplum, hastane"],["E","Bilgilendirme, yeterlik, gönüllülük"]],"answer":"C","expl":"Ötanazi slaytta hekimin eylemine, hastanın isteğine ve eylemin niteliğine göre üç ayrı grupta sınıflandırılmıştır."},{"n":42,"sec":6,"q":"Sunumdaki sınıflandırmaya göre hastanın ölümü doğrudan amaçlayan aktif bir müdahaleyle gerçekleştirilmesi hangi kavramdır?","options":[["A","Aktif ötanazi"],["B","Subjektif sağlık"],["C","Dağıtıcı adalet"],["D","Negatif hak"],["E","Aydınlatılmış onam"]],"answer":"A","expl":"Aktif ötanazide, kişinin ölümünü gerçekleştiren aktif bir müdahale söz konusudur. Bunun hekim yardımlı özkıyımdan farkı, ölümü gerçekleştiren eylemin kim tarafından yapıldığıdır."},{"n":43,"sec":6,"q":"Hastanın yaşamayı istediğini belirtmesine rağmen veya sorulabilecekken görüşü sorulmadan ötanazi uygulanması hangi türdür?","options":[["A","Gönüllü"],["B","Dolaylı"],["C","Pasif"],["D","Gönülsüz"],["E","Yarar sağlayıcı"]],"answer":"D","expl":"Gönülsüz ötanazi, kişinin iradesine aykırı veya görüşü sorulmadan uygulanmasıyla ilişkilidir. Gönüllü olmayan türde ise kişinin isteğine ulaşılamaz. Bu iki kavram karıştırılmamalıdır."},{"n":44,"sec":6,"q":"Demir Bey'in ALS vakasında aşağıdakilerden hangisi en doğru yaklaşımdır?","options":[["A","Hastanın zihinsel yeterliliği değerlendirilmeden karar verilmelidir."],["B","Solunum cihazını reddetmekle yaşamı sonlandıracak ilaç istemek aynı konudur."],["C","Hasta gelecekteki bakım kararlarına katılamaz."],["D","Herhangi bir bilgilendirme yapılmamalıdır."],["E","Tedavi reddi ile ötanazi talebi ayrı değerlendirilmeli, hastanın özerkliği ve bakım seçenekleri görüşülmelidir."]],"answer":"E","expl":"Vaka, özerklik ile yaşama saygı ilkesi arasındaki ilişkiyi tartışır. Hastanın tedavi tercihleri ile yaşamını aktif biçimde sonlandırma isteği etik ve hukuki açıdan ayrı başlıklardır."},{"n":45,"sec":7,"q":"Bulaşıcı hastalıkların sağlık çalışanları açısından değerlendirilmesinde hangi üç unsur önemlidir?","options":[["A","Hastanın mesleği, yaşı, gelir düzeyi"],["B","Zararın olasılığı, düzeyi ve geri döndürülebilirliği"],["C","Hastane binasının yaşı, büyüklüğü, mimarisi"],["D","Hastanın aile büyüklüğü, eğitim düzeyi, medeni durumu"],["E","Sağlık çalışanının kıdemi, unvanı, maaşı"]],"answer":"B","expl":"Sağlık çalışanının maruz kalabileceği zararın olasılığını, düzeyini ve geri döndürülebilirliğini bilme hakkı vardır."},{"n":46,"sec":7,"q":"Bulaşıcı hastalıklarla mücadelede etkenin bilindiği, etkin korumanın sağlandığı ancak etkin tedavinin bulunmadığı risk aşaması hangisidir?","options":[["A","Aşama I"],["B","Aşama II"],["C","Aşama III"],["D","Aşama IV"],["E","Hiçbiri"]],"answer":"C","expl":"Aşama III'te etken bilinmekte, enfeksiyon zinciri tanımlanmakta ve etkin koruma sağlanmaktadır; fakat etkin tedavi bulunmamaktadır."},{"n":47,"sec":7,"q":"İzolasyon ve karantina uygulamalarında aşağıdaki ilkelerden hangisi özellikle önemlidir?","options":[["A","Bilimsel kanıt, gereklilik ve mümkün olan en az kısıtlayıcı yöntem"],["B","Kişinin hastalığı nedeniyle cezalandırılması"],["C","Her hastanın aynı süreyle alıkonulması"],["D","Ayrımcılığın serbest bırakılması"],["E","Bilgilendirme yapılmaması"]],"answer":"A","expl":"Kısıtlayıcı halk sağlığı önlemleri bilimsel kanıta dayanmalı, gerekli ve orantılı olmalıdır. Mümkün olduğunda en az kısıtlayıcı yöntem seçilmelidir."},{"n":48,"sec":7,"q":"Tüberkülozla ilgili slaytta zorla yatırma veya alıkoyma konusunda hangi yaklaşım vurgulanmaktadır?","options":[["A","Tedaviyi reddeden her hasta hemen alıkonulmalıdır."],["B","Hastanın bilgilendirilmesine gerek yoktur."],["C","Zorla tedavi her durumda ilk seçenektir."],["D","Gönüllü katılım ve destek denenmeli, alıkoyma son seçenek olmalıdır."],["E","Her durumda hastanın iradesi dışında ilaç uygulanmalıdır."]],"answer":"D","expl":"Slaytta tüberküloz tedavisinin gönüllü biçimde sunulması gerektiği belirtilir. İstemsiz alıkoyma son seçenek olarak tartışılır ve otomatik olarak zorla tedavi anlamına gelmez."},{"n":49,"sec":7,"q":"Bir sağlık çalışanının, bildirimi zorunlu bir bulaşıcı hastalığı yetkili kuruma bildirmesi hangi yükümlülükle ilgilidir?","options":[["A","Mesleki rekabet"],["B","Zorunlu bildirim ödevi"],["C","Ötanazi"],["D","Araçsal değer"],["E","Denkleştirici adalet"]],"answer":"B","expl":"Zorunlu bildirim, mevzuat gereği belirli bilgilerin uygun yetkililere aktarılmasıdır. Bu durum sır saklama yükümlülüğüyle birlikte değerlendirilir."},{"n":50,"sec":7,"q":"Ayşe Hanım'ın tüberküloz tanısı aldıktan sonra hastalığının duyulmasını istememesi ve tedaviyi reddetmesi durumunda hangi yaklaşım daha uygundur?","options":[["A","Hastalığı nedeniyle tedavi hakkını ortadan kaldırmak"],["B","Hastanın bilgilerini herkese açıklamak"],["C","Hastayı bilgilendirmeden zorla tedaviye başlamak"],["D","Hastanın korkularını önemsiz görmek"],["E","Hastanın mahremiyetini koruyarak bilgilendirmek, gönüllü tedaviyi desteklemek ve toplum sağlığına ilişkin yükümlülükleri değerlendirmek"]],"answer":"E","expl":"Vakada özerklik, yarar sağlama, zarar vermeme ve adalet ilkeleri birlikte gündemdedir. Hem hastanın hakları hem de toplumun korunması dikkate alınmalıdır."}]};
+const SECTIONS = SRC.sections, DATA = SRC.questions;
+const BY_N = new Map(DATA.map(q=>[q.n,q]));
+const KEY = 'meslekEtigiQuiz.v1'; // all quiz apps share one origin, so the key must be unique to this app
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// sel: 0 = all, 1..n = section, 'w' = questions answered wrong before
+// run: {order:[question numbers], idx, ans:{n: 'A'..'E' or '-' when revealed}}
+let sel = 0, wrong = new Set(), run = null;
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({wrong:[...wrong], shuffle:$('shuffle').checked, run})); }catch(e){} }
+function load(){
+  let s=null; try{ s=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+  if(!s || typeof s!=='object') return;
+  if(Array.isArray(s.wrong)) wrong = new Set(s.wrong.filter(n=>BY_N.has(n)));
+  $('shuffle').checked = s.shuffle===true;
+  const r = s.run;
+  if(r && Array.isArray(r.order) && r.order.length && r.order.every(n=>BY_N.has(n)) && Number.isInteger(r.idx) && r.idx>=0 && r.idx<r.order.length
+     && r.ans && typeof r.ans==='object' && Object.entries(r.ans).every(([n,a])=>r.order.includes(+n)&&/^[A-E-]$/.test(a))) run = r;
+}
+
+function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(id){ return DATA.filter(q=>id===0||(id==='w'?wrong.has(q.n):q.sec===id)); }
+function okCount(){ return run.order.filter(n=>run.ans[n]===BY_N.get(n).answer).length; }
+
+function renderStart(){
+  if(sel==='w' && !wrong.size) sel = 0;
+  const rows = [{id:0,name:'Tüm konular',desc:'Bütün testler'}];
+  if(wrong.size) rows.push({id:'w',name:'Yanlış yaptıklarım',desc:'Doğru cevaplayınca listeden çıkar'});
+  SECTIONS.forEach((s,i)=>{const [w,t]=s.split(' – ');rows.push({id:i+1,name:w,desc:t});});
+  $('sets').innerHTML = rows.map(r=>`<button class="set${r.id===sel?' sel':''}" aria-pressed="${r.id===sel}" data-i="${r.id}"><div><b>${esc(r.name)}</b><span>${esc(r.desc)}</span></div><div class="count">${pick(r.id).length}</div></button>`).join('');
+  $('startBtn').textContent = `${run?'Yeni Başlat':'Başla'} (${pick(sel).length} soru)`;
+  $('startBtn').classList.toggle('primary', !run);
+  $('resumeBtn').classList.toggle('hidden', !run);
+  if(run) $('resumeBtn').textContent = `Devam Et (${run.idx+1} / ${run.order.length})`;
+}
+
+function show(id){['start','quiz','end'].forEach(s=>$(s).classList.toggle('hidden',s!==id));document.body.classList.toggle('quizmode',id==='quiz');window.scrollTo(0,0);}
+
+function begin(ns){
+  if(!ns.length) return;
+  run = {order:$('shuffle').checked?shuffled(ns):ns.slice(), idx:0, ans:{}};
+  save(); show('quiz'); renderQ();
+}
+
+function renderQ(){
+  const q = BY_N.get(run.order[run.idx]);
+  $('tag').textContent = SECTIONS[q.sec-1].split(' – ')[0];
+  $('qnum').textContent = `Soru ${q.n}`;
+  $('qtext').textContent = q.q;
+  $('figure').innerHTML = q.img ? `<img class="fig" src="${q.img}" alt="${esc(q.alt)}">` : '';
+  $('answers').innerHTML = q.options.map(([k,t])=>`<button class="opt" data-k="${k}"><span class="k">${k}</span><span>${esc(t)}</span></button>`).join('');
+  paint();
+  $('qbody').scrollTop = 0;
+  $('qtext').focus({preventScroll:true});
+}
+
+// Draws answer state, progress and buttons for the current question
+function paint(){
+  const n = run.order[run.idx], q = BY_N.get(n), a = run.ans[n], done = a!==undefined, good = a===q.answer, last = run.idx+1>=run.order.length;
+  $('answers').querySelectorAll('.opt').forEach(b=>{
+    const k=b.dataset.k; b.disabled=done;
+    b.className = 'opt'+(!done?'':k===q.answer?' ok':k===a?' bad':' dim');
+  });
+  const r=$('reveal'); r.classList.toggle('hidden',!done);
+  r.innerHTML = !done?'':`<div class="rh ${good?'ok':'bad'}">${good?'✓ Doğru!':a==='-'?'Cevap gösterildi':'✗ Yanlış'}</div><div class="ans">Doğru cevap: ${q.answer}) ${esc(q.options.find(o=>o[0]===q.answer)[1])}</div><div class="ex">${esc(q.expl)}</div>`;
+  $('bar').style.width = (Object.keys(run.ans).length/run.order.length*100)+'%';
+  $('pos').textContent = `${run.idx+1} / ${run.order.length} · ✓ ${okCount()}`;
+  $('actions').innerHTML = `<button class="btn" data-a="prev"${run.idx?'':' disabled'}>Önceki</button>`+
+    (done?`<button class="btn primary" data-a="next">${last?'Bitir':'Sonraki'}</button>`:`<button class="btn" data-a="reveal">Cevabı Göster</button>`);
+  painted = Date.now();
+}
+let painted = 0;
+
+function answer(k){
+  const n = run.order[run.idx], q = BY_N.get(n);
+  if(run.ans[n]!==undefined) return;
+  run.ans[n] = k;
+  k===q.answer ? wrong.delete(n) : wrong.add(n);
+  save(); paint();
+  $('actions').querySelector('[data-a="next"]').focus({preventScroll:true});
+  $('reveal').scrollIntoView({block:'nearest'});
+}
+function go(d){
+  if(run.idx+d<0) return;
+  if(run.idx+d>=run.order.length) return finish();
+  run.idx += d; save(); renderQ();
+}
+
+let lastWrong = [];
+function finish(){
+  const tot = run.order.length, ok = okCount();
+  lastWrong = run.order.filter(n=>run.ans[n]!==BY_N.get(n).answer);
+  $('pct').textContent = Math.round(ok/tot*100)+'%';
+  $('sOk').textContent = ok; $('sBad').textContent = tot-ok; $('sTot').textContent = tot;
+  $('retryWrong').classList.toggle('hidden', !lastWrong.length);
+  run = null; save(); show('end');
+}
+
+$('sets').onclick = e=>{const b=e.target.closest('.set'); if(!b) return; sel = b.dataset.i==='w'?'w':+b.dataset.i; renderStart(); $('sets').querySelector('.sel').focus({preventScroll:true});};
+$('answers').onclick = e=>{const b=e.target.closest('.opt'); if(b && !b.disabled) answer(b.dataset.k);};
+$('actions').onclick = e=>{
+  const b=e.target.closest('button'); if(!b || b.disabled || Date.now()-painted<350) return; // ignore accidental double taps
+  const x=b.dataset.a; x==='reveal'?answer('-'):go(x==='next'?1:-1);
+};
+document.addEventListener('keydown',e=>{
+  if($('quiz').classList.contains('hidden') || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const i = 'ABCDE'.indexOf(e.key.toUpperCase()), j = '12345'.indexOf(e.key), k = 'ABCDE'[i>=0?i:j];
+  if(k && e.key.length===1){ e.preventDefault(); answer(k); }
+  else if(e.key==='Enter' && e.target.tagName!=='BUTTON' && run.ans[run.order[run.idx]]!==undefined){ e.preventDefault(); go(1); }
+});
+$('shuffle').onchange = save;
+$('startBtn').onclick = ()=>begin(pick(sel).map(q=>q.n));
+$('resumeBtn').onclick = ()=>{ show('quiz'); renderQ(); };
+$('menuBtn').onclick = ()=>{ show('start'); renderStart(); };
+$('restart').onclick = ()=>{ show('start'); renderStart(); };
+$('retryWrong').onclick = ()=>begin(lastWrong);
+load(); renderStart();
+</script>
+</body>
+</html>
